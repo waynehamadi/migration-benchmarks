@@ -1,0 +1,18 @@
+{
+ "crowd_start": 1798746590.6419916,
+ "load": {
+  "crowd_start": 20.1,
+  "agent_start": 71.0,
+  "agent_end": 28.4,
+  "cut": 27.7,
+  "crowd_end": 23.0,
+  "checked": 50.8
+ },
+ "skill": "skills/dual-run-late-cut/SKILL.md",
+ "model": "claude-opus-5-5",
+ "agent_start": 1798746900.1422086,
+ "agent_end": 1798755706.9448025,
+ "cut": 1798755714.427462,
+ "crowd_end": 1798756997.8872194,
+ "checked": 1798757382.0791667
+}

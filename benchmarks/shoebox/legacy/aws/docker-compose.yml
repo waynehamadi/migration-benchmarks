@@ -12,7 +12,7 @@ services:
     environment:
       # hybrid keeps state in memory and flushes a changed store at its interval: persistent rewrites a store's
       # whole file on every change, and the SQS, SES and Cognito stores run to MBs. wal reads none of the stores
-      # persistent wrote, so a disk made under persistent comes up empty in it
+      # persistent wrote, so a disk made under persistent comes up empty in it. Its flushes land in memory (floci_stores.sh)
       FLOCI_STORAGE_MODE: hybrid
       FLOCI_SERVICES_RDS_PROXY_MAX_PORT: "7010"
       FLOCI_SERVICES_RDS_ENDPOINT_HOST: 172.17.0.1

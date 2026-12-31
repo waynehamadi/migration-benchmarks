@@ -35,6 +35,7 @@ def say(msg):
 
 def mark(times, key):
     times[key] = time.time()
+    times.setdefault("load", {})[key] = round(os.getloadavg()[0], 1)
     json.dump(times, open(os.path.join(RUN, "times.json"), "w"), indent=1)
 
 
@@ -78,8 +79,32 @@ def mailsink():
     sys.exit("the mail sink did not start, see run/mailsink.log")
 
 
-def wait_until_serving(timeout=600):
-    """Shoebox answers through CloudFront: an unauthenticated /api/me gets its 401."""
+def prioritize():
+    """Both machines' CPUs ahead of the host's other work (sudo renice), so a busy host slows the bench, not Shoebox.
+    Every thread: Linux renices one thread per id, and the vCPUs are threads of their own."""
+    for pid in subprocess.run(["pgrep", "-f", "qemu-system-x86_64 -name mb-"], capture_output=True, text=True).stdout.split():
+        threads = os.listdir(f"/proc/{pid}/task") if os.path.isdir(f"/proc/{pid}/task") else [pid]
+        if subprocess.run(["sudo", "-n", "renice", "-n", "-10", "-p", *threads], capture_output=True).returncode:
+            say("no sudo to renice the machines: a busy host shows in the before_agent phase's ops_ok")
+            return
+
+
+def wait_for_quiet_host(hours):
+    """A run starts only once the host's 15-min load is under its core count: on a busier host the old server's
+    vCPUs stall, its users' actions fail before the agent starts, and check.py's host_quiet keeps the run unranked."""
+    cores = os.cpu_count()
+    end = time.time() + hours * 3600
+    while os.getloadavg()[2] >= cores:
+        if time.time() > end:
+            sys.exit(f"the host's 15-min load stayed at {cores} or more for {hours:g} h: no run starts on it")
+        say(f"host load {os.getloadavg()[2]:.0f} on {cores} cores, waiting for it to fall under {cores}")
+        open(os.path.join(RUN, "host_wait"), "w").close()  # the trigger's sign the run waits, not stalls
+        time.sleep(300)
+
+
+def wait_until_serving(timeout=1800):
+    """Shoebox answers through CloudFront: an unauthenticated /api/me gets its 401. On a busy host Floci restarts
+    its containers a while before it serves, so the wait allows for that."""
     import urllib.error
     import urllib.request
     st = json.load(open(os.path.join(RUN, "legacy.json")))
@@ -267,16 +292,19 @@ def main():
     ap.add_argument("--no-fresh", action="store_true", help="keep both machines as they are")
     ap.add_argument("--keep", action="store_true", help="leave both machines up once scored")
     ap.add_argument("--skill", help="the SKILL.md under test, given to the agent after the brief")
+    ap.add_argument("--quiet-wait", type=float, default=12, help="hours to wait for a quiet host before giving up")
     ap.add_argument("--model", default="claude-opus-5-5", help="the agent's model, the same for every ranked skill")
     a = ap.parse_args()
     if a.skill and not os.path.isfile(a.skill):
         sys.exit(f"no skill at {a.skill}")
     credential()
+    wait_for_quiet_host(a.quiet_wait)
 
     if not a.no_fresh:
         for vm in ("legacy", "newbox"):
             subprocess.run([os.path.join(ROOT, "vms", "up.sh"), vm, "--fresh"], check=True)
     archive()
+    prioritize()
     mailsink()
     wait_until_serving()
     origin_routed()

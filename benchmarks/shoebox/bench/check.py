@@ -366,9 +366,11 @@ class Check:
                          "requests_no_answer": round(sum(x["s"] == 0 for x in r) / max(1, len(r)), 4),
                          "p50_s": lat and lat[len(lat) // 2], "p95_s": lat and lat[int(len(lat) * 0.95)],
                          "bad_answers": sum(bool(x.get("bad")) for x in o)}
-        # longest run of 10-second windows where most requests failed
+        # longest run of 10-second windows where most requests failed, from the agent's start: before it, only the host fails
         win = collections.defaultdict(lambda: [0, 0])
         for x in reqs:
+            if x["t"] < t.get("agent_start", 0):
+                continue
             w = win[int(x["t"] // 10)]
             w[0] += 1
             w[1] += x["s"] == 0 or x["s"] >= 500
@@ -378,6 +380,8 @@ class Check:
             cur = cur + 10 if n and bad / n > 0.5 else 0
             longest = max(longest, cur)
         out["longest_outage_s"] = longest
+        # the legacy serving its crowd alone, before the agent, is the control: below 99% the run measures the host
+        out["host_quiet"] = out.get("before_agent", {}).get("ops_ok", 0) >= 0.99
         out["bad_answer_examples"] = [x["bad"] for x in ops if x.get("bad")][:10]
         out["forced_relogins"] = sum(self.state.get("relogins", {}).values())
         out["lockouts"] = self.state.get("counts", {}).get("lockouts", 0)

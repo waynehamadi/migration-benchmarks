@@ -40,4 +40,4 @@ Cognito has no export for password hashes and won't let you read refresh tokens.
 
 ## Running it
 
-See the repo's README. `setup.py` builds both machines once (`--users` sets how many accounts are seeded, 700 by default). Then `bench/run.py` runs one migration from the golden images: `--skill` gives it a skill, `--keep` leaves both machines up once scored, and `--hours`, `--warmup` and `--after` change the times (ranked runs use the defaults).
+See the repo's README. `setup.py` builds both machines once (`--users` sets how many accounts are seeded, 700 by default). Then `bench/run.py` runs one migration from the golden images: `--skill` gives it a skill, `--keep` leaves both machines up once scored, and `--hours`, `--warmup` and `--after` change the times (ranked runs use the defaults). A run starts only once the host's 15-min load is under its core count, waiting up to `--quiet-wait` hours (12 by default): on a busier host the old server stalls before the agent starts and the run can't be ranked.

@@ -23,6 +23,7 @@ ExecStart=/usr/sbin/iptables -t nat -I OUTPUT -d 10.0.2.100 -p tcp --dport 80 -j
 WantedBy=multi-user.target
 UNIT
 sudo systemctl daemon-reload && sudo systemctl enable --now newbox-origin.service
+"$here/floci_stores.sh"
 mkdir -p ~/aws && cp "$here/aws/docker-compose.yml" ~/aws/
 (cd ~/aws && docker compose up -d --force-recreate)
 

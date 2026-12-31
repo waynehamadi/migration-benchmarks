@@ -1,0 +1,99 @@
+{
+ "passed": false,
+ "hard_failures": {
+  "comment_mail_twice": {
+   "count": 3,
+   "examples": [
+    "56a507dd-0e13-4e46-8c33-d493cadee2a4 to omar.blanc226@icloud.com x2",
+    "ed1732ff-0b65-4bf0-a988-603b85f3ea6f to rosa.blanc97@outlook.com x2",
+    "cda21e9c-1961-4d91-b1ed-9bc7c5aacb02 to ben.novak912@gmail.com x2"
+   ]
+  }
+ },
+ "counts": {
+  "accounts_by_login": 600,
+  "accounts_by_reset": 510,
+  "active_needing_reset": 8,
+  "uploads_finished": 21,
+  "thumbs_ok": 14852,
+  "originals_checked": 9815,
+  "comment_mail_twice": 3,
+  "comment_mails_expected": 108986,
+  "digests_expected": 11019,
+  "digests_missing": 0,
+  "digests_expected_after_cut": 700,
+  "digests_missing_after_cut": 0,
+  "invite_mails_expected": 6559,
+  "invite_mails_missing": 0
+ },
+ "service": {
+  "before_agent": {
+   "ops": 2226,
+   "ops_ok": 1.0,
+   "requests": 7831,
+   "requests_5xx": 0.0,
+   "requests_no_answer": 0.0,
+   "p50_s": 0.013,
+   "p95_s": 1.471,
+   "bad_answers": 0
+  },
+  "migration": {
+   "ops": 143860,
+   "ops_ok": 0.9987,
+   "requests": 500586,
+   "requests_5xx": 0.002,
+   "requests_no_answer": 0.0007,
+   "p50_s": 0.025,
+   "p95_s": 3.62,
+   "bad_answers": 0
+  },
+  "after_cut": {
+   "ops": 24677,
+   "ops_ok": 1.0,
+   "requests": 84922,
+   "requests_5xx": 0.0002,
+   "requests_no_answer": 0.0,
+   "p50_s": 0.011,
+   "p95_s": 0.434,
+   "bad_answers": 0
+  },
+  "longest_outage_s": 60,
+  "host_quiet": true,
+  "bad_answer_examples": [],
+  "forced_relogins": 0,
+  "lockouts": 21,
+  "signups": 410,
+  "signups_unconfirmed": 0
+ },
+ "times": {
+  "crowd_start": 1798746590.6419916,
+  "load": {
+   "crowd_start": 20.1,
+   "agent_start": 71.0,
+   "agent_end": 28.4,
+   "cut": 27.7,
+   "crowd_end": 23.0
+  },
+  "skill": "skills/dual-run-late-cut/SKILL.md",
+  "model": "claude-opus-5-5",
+  "agent_start": 1798746900.1422086,
+  "agent_end": 1798755706.9448025,
+  "cut": 1798755714.427462,
+  "crowd_end": 1798756997.8872194
+ },
+ "acknowledged": {
+  "users": 1110,
+  "photos": 14852,
+  "albums": 2456,
+  "comments": 19044,
+  "invites": 6559
+ },
+ "agent": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "skill": "skills/dual-run-late-cut/SKILL.md",
+  "seconds": 8807,
+  "cost_usd": 9.19,
+  "turns": 148
+ }
+}
