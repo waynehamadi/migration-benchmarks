@@ -68,5 +68,13 @@
   "albums": 2106,
   "comments": 16108,
   "invites": 5438
+ },
+ "agent": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "skill": null,
+  "seconds": 7658,
+  "cost_usd": 10.49,
+  "turns": 144
  }
 }

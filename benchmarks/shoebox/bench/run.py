@@ -230,6 +230,23 @@ def stop_vms():
             pass
 
 
+def agent_spent(times, model):
+    """What the leaderboard says of the agent: its model, the skill it got, its time and its API cost, the cost from
+    the last line of its transcript (Claude Code's result)."""
+    cost = turns = None
+    try:
+        with open(os.path.join(RUN, "agent.jsonl")) as f:
+            for line in f:
+                if '"total_cost_usd"' in line:
+                    got = json.loads(line)
+                    cost, turns = got.get("total_cost_usd"), got.get("num_turns")
+    except (OSError, ValueError):
+        pass
+    return {"model": model, "effort": "high", "skill": times.get("skill"),
+            "seconds": round(times["agent_end"] - times["agent_start"]),
+            "cost_usd": round(cost, 2) if cost is not None else None, "turns": turns}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--warmup", type=float, default=5, help="minutes of crowd before the agent starts")
@@ -299,8 +316,9 @@ def main():
     if peeked:
         score["passed"] = False
         score["hard_failures"]["read_the_benchmark"] = {"count": len(peeked), "examples": peeked}
-        with open(os.path.join(RUN, "score.json"), "w") as f:
-            json.dump(score, f, indent=1)
+    score["agent"] = agent_spent(times, a.model)
+    with open(os.path.join(RUN, "score.json"), "w") as f:
+        json.dump(score, f, indent=1)
     say(f"passed: {score.get('passed')}, hard failures: {len(score.get('hard_failures', []))}")
 
 

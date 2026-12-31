@@ -1,6 +1,6 @@
 # shoebox
 
-A family photo app on AWS, with about 1,000 users on it, moves to one dedicated server.
+A family photo app on AWS, with about 1,000 users on it, moves to one dedicated server. Its hardest part is the user accounts: Cognito never exports password hashes.
 
 ## The system
 
