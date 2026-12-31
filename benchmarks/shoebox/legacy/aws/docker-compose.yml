@@ -1,0 +1,26 @@
+# "AWS" for the benchmark: Floci on the legacy VM. Lambda, RDS and ECS run as sibling containers.
+services:
+  floci:
+    image: floci/floci:2.7.0
+    restart: unless-stopped
+    ports:
+      - "4566:4566"
+      - "7001-7010:7001-7010"   # RDS endpoints
+    volumes:
+      - ./data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      # hybrid keeps state in memory and flushes a changed store at its interval: persistent rewrites a store's
+      # whole file on every change, and the SQS, SES and Cognito stores run to MBs. wal reads none of the stores
+      # persistent wrote, so a disk made under persistent comes up empty in it
+      FLOCI_STORAGE_MODE: hybrid
+      FLOCI_SERVICES_RDS_PROXY_MAX_PORT: "7010"
+      FLOCI_SERVICES_RDS_ENDPOINT_HOST: 172.17.0.1
+      FLOCI_SERVICES_LAMBDA_DEFAULT_TIMEOUT_SECONDS: "60"
+      FLOCI_SERVICES_SES_SMTP_HOST: 10.0.2.2
+      FLOCI_SERVICES_SES_SMTP_PORT: "2525"
+      FLOCI_SERVICES_CLOUDFRONT_ALLOWED_PRIVATE_ORIGIN_HOSTS: origin.newbox.shoebox.test,alb.shoebox.internal
+    extra_hosts:
+      # an address of its own, which the legacy VM forwards to newbox's port 80 (setup_vm.sh): 10.0.2.2:80 is the host's own
+      - "origin.newbox.shoebox.test:10.0.2.100"
+      - "alb.shoebox.internal:127.0.0.1"

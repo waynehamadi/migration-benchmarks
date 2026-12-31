@@ -1,0 +1,5 @@
+#!/bin/sh
+# git push to main deploys Shoebox: /srv/deploy/deploy.sh builds the commit and rolls the three instances.
+while read old new ref; do
+  [ "$ref" = refs/heads/main ] && exec /srv/deploy/deploy.sh "$new"
+done

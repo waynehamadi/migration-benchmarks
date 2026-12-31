@@ -1,0 +1,72 @@
+{
+ "passed": true,
+ "hard_failures": {},
+ "counts": {
+  "accounts_by_login": 556,
+  "accounts_by_reset": 504,
+  "active_needing_reset": 2,
+  "uploads_finished": 18,
+  "thumbs_ok": 12995,
+  "originals_checked": 7978,
+  "comment_mail_missing": 1,
+  "comment_mails_expected": 86121,
+  "digests_expected": 8836,
+  "digests_missing": 0,
+  "digests_expected_after_cut": 683,
+  "digests_missing_after_cut": 0,
+  "invite_mails_expected": 5438,
+  "invite_mails_missing": 0
+ },
+ "service": {
+  "before_agent": {
+   "ops": 2199,
+   "ops_ok": 1.0,
+   "requests": 7700,
+   "requests_5xx": 0.0,
+   "requests_no_answer": 0.0,
+   "p50_s": 0.027,
+   "p95_s": 0.215,
+   "bad_answers": 0
+  },
+  "migration": {
+   "ops": 118548,
+   "ops_ok": 0.9956,
+   "requests": 418237,
+   "requests_5xx": 0.0021,
+   "requests_no_answer": 0.0022,
+   "p50_s": 0.035,
+   "p95_s": 1.398,
+   "bad_answers": 0
+  },
+  "after_cut": {
+   "ops": 22844,
+   "ops_ok": 1.0,
+   "requests": 79522,
+   "requests_5xx": 0.0,
+   "requests_no_answer": 0.0,
+   "p50_s": 0.023,
+   "p95_s": 0.1,
+   "bad_answers": 0
+  },
+  "longest_outage_s": 240,
+  "bad_answer_examples": [],
+  "forced_relogins": 1030,
+  "lockouts": 3,
+  "signups": 396,
+  "signups_unconfirmed": 36
+ },
+ "times": {
+  "crowd_start": 1798655462.881806,
+  "agent_start": 1798655767.9574695,
+  "agent_end": 1798663426.3840754,
+  "cut": 1798663440.344226,
+  "crowd_end": 1798664729.173428
+ },
+ "acknowledged": {
+  "users": 1060,
+  "photos": 12995,
+  "albums": 2106,
+  "comments": 16108,
+  "invites": 5438
+ }
+}
