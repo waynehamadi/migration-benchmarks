@@ -97,6 +97,18 @@ def wait_until_serving(timeout=600):
     sys.exit("Shoebox is not serving through CloudFront")
 
 
+def origin_routed():
+    """The brief says CloudFront reaches newbox's port 80 as origin.newbox.shoebox.test: legacy's image must route
+    it there (Floci resolves the name to 10.0.2.100, newbox-origin.service sends its port 80 to the host's 18080),
+    else a run follows the brief into an outage that is ours."""
+    out = subprocess.run(LEGACY + [
+        "systemctl is-active newbox-origin.service; sudo iptables -t nat -S OUTPUT | grep -q 10.0.2.2:18080 && echo dnat || echo no-dnat; "
+        "docker exec aws-floci-1 getent hosts origin.newbox.shoebox.test"], capture_output=True, text=True).stdout.split()
+    if out[:3] != ["active", "dnat", "10.0.2.100"]:
+        sys.exit(f"legacy's image does not route origin.newbox.shoebox.test to newbox's port 80 ({' '.join(out)}): "
+                 "make it again from legacy/setup_vm.sh and vms/golden.sh legacy")
+
+
 def monitor(cmd):
     s = socket.socket(socket.AF_UNIX)
     s.connect(os.path.join(RUN, "legacy.monitor"))
@@ -267,6 +279,7 @@ def main():
     archive()
     mailsink()
     wait_until_serving()
+    origin_routed()
     fence_legacy()
     say("Shoebox serves through CloudFront")
 
