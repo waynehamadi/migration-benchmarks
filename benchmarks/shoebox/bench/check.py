@@ -300,9 +300,9 @@ class Check:
                 expected += 1
                 if not sent.get((c["id"], to.lower())):
                     missing += 1
-                    self.counts["comment_mail_missing"] += 1
             if sent.get((c["id"], self.email_of.get(c["author"], "").lower())):
                 self.counts["comment_mail_to_author"] += 1
+        self.counts["comment_mail_missing"] = missing  # written at 0 too: a count left out reads Not stated on the leaderboard
         self.counts["comment_mails_expected"] = expected
 
         digests = collections.Counter()

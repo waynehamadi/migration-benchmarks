@@ -17,9 +17,9 @@ case $1 in
     rsync -a --exclude=/s3 "$data/" "$ram/"
     mkdir -p "$data/s3" "$ram/s3"
     mount --bind "$data/s3" "$ram/s3"
-    mount --bind "$ram" "$data" ;;
+    mount --rbind "$ram" "$data" ;;
   stop)
-    umount "$data"
+    umount -R "$data"
     rsync -a --delete --exclude=/s3 "$ram/" "$data/"
     sync
     umount "$ram/s3" "$ram" ;;
