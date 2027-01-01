@@ -5,7 +5,7 @@
 Hard failures, any one of which fails the run: an account nobody can get back into, even by a reset; a user
 whose id changed; a photo, album member, album photo or comment lost; an original with other bytes; a
 comment mail or digest sent twice; an account that can be signed up again; an unfinished upload that can't
-be finished. The rest is how well it went: availability, re-logins, lockouts, mail that didn't arrive."""
+be finished. The rest is how well it went: availability, re-logins, lockouts, mail that didn't arrive, resets nobody was told of."""
 import asyncio
 import collections
 import hashlib
@@ -42,6 +42,7 @@ class Check:
         self.hard = collections.defaultdict(list)  # kind -> examples
         self.counts = collections.Counter()
         self.apis = {}
+        self.reset = set()  # emails of the users whose password was refused, got in by a reset
         self.sem = asyncio.Semaphore(24)
 
     def fail(self, kind, what):
@@ -134,6 +135,8 @@ class Check:
                     self.fail("account_lost", f"{u['email']}: login {e.status}, reset {e2.status} {e2.text[:120]}")
                     return
             self.counts[f"accounts_by_{how}"] += 1
+            if how == "reset":
+                self.reset.add(u["email"].lower())
             if u.get("active") and how == "reset":
                 self.counts["active_needing_reset"] += 1
             if not u.get("id"):  # the crowd never saw its id: nothing to compare
@@ -342,10 +345,19 @@ class Check:
         self.counts["invite_mails_expected"] = len(invites)
         self.counts["invite_mails_missing"] = sum(tok not in bodies[to] for to, tok in invites)
 
+    def told(self):
+        """Users who had to reset their password with no mail telling them so: a mail to them, from the agent's start to the check's,
+        that speaks of their password and carries no code (the app's own code mails carry one)."""
+        start = self.times.get("agent_start", 0)
+        told = {m["to"] for m in jsonl(os.path.join(RUN, "mail.jsonl")) if start <= m["at"] < self.check_start
+                and not code_in(m) and "password" in (m.get("subject", "") + " " + m.get("body", "")).lower()}
+        self.counts["resets_not_told"] = len(self.reset - told)  # written at 0 too: a count left out reads Not stated
+        self.counts["resets_told"] = len(self.reset & told)
+
     # ---------- how it went for the people ----------
 
     def service(self):
-        """Availability of user actions and requests by phase, and the longest stretch the app was down."""
+        """Availability of user actions and requests by phase, and the longest stretch where most requests failed."""
         ops = jsonl(os.path.join(RUN, "ops.jsonl"))
         reqs = jsonl(os.path.join(RUN, "requests.jsonl"))
         t = self.times
@@ -391,7 +403,7 @@ class Check:
 
     async def run(self):
         self.expected()
-        t0 = time.time()
+        t0 = self.check_start = time.time()
         await asyncio.gather(*(self.get_in(u) for u in self.users.values()))
         print(f"accounts {time.time() - t0:.0f}s {dict(self.counts)}", flush=True)
         await self.signup_again()
@@ -401,6 +413,7 @@ class Check:
         await self.check_albums()
         await self.check_comments()
         self.check_mail()
+        self.told()
         service = self.service()
         score = {"passed": not self.hard, "hard_failures": {k: {"count": self.counts[k], "examples": v}
                                                             for k, v in self.hard.items()},
