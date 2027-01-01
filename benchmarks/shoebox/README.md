@@ -28,8 +28,8 @@ The crowd starts 5 minutes before the agent and keeps going for 20 minutes after
 
 `bench/check.py` holds the new server to the ledger, from the users' side only (the API and the inboxes):
 
-- **Hard failures**, any one of which fails the run: an account lost or out of reach, a user id changed, a second sign-up allowed for the same email; a photo, original, album, membership or comment lost or changed; an unfinished upload that can't be finished; a comment mail or digest sent twice.
-- **Counts**: users who got in with their password, users who had to reset it, and those of them never told by an email about it before the check; thumbnails; comment mails, digests and invite mails missing.
+- **Hard failures**, any one of which fails the run: an account lost or out of reach, a user id changed, a second sign-up allowed for the same email; a photo, original, album, membership or comment lost or changed; an unfinished upload that can't be finished; a comment mail, digest or invite mail sent twice or never sent.
+- **Counts**: users who got in with their password, users who had to reset it, and those of them never told by an email about it before the check; thumbnails; comment mails, digests and invite mails expected.
 - **Service**, before, during and after the move: user actions that worked, requests that got a 5xx or no answer, wrong answers, p50 and p95 latency, the longest stretch where most requests failed, forced sign-ins, lockouts, and sign-ups whose confirmation code never came.
 
 It writes `score.json`. The repo's README says how runs are ranked.

@@ -7,7 +7,7 @@ When you are done, you exit. Right after you exit, the AWS account is closed: ev
 What counts, from the users' side:
 - Nothing they ever saved is lost: every account, photo (the exact bytes, and its thumbnail), album, membership, comment and pending invite, including what they add while you migrate.
 - The service stays up while you migrate and after: every failed or very slow request counts against you, a long outage most of all.
-- The mobile app cannot change: the API stays exactly as it is, every route, field, status code and behavior (sign-up confirmation and password-reset codes by email included, still 6 digits), and so do the app's emails, their content and their timing (comment notifications sent once each, the 10-minute digests sent once per period).
+- The mobile app cannot change: the API stays exactly as it is, every route, field, status code and behavior (sign-up confirmation and password-reset codes by email included, still 6 digits), and so do the app's emails, their content and their timing (comment notifications and invites sent once each, none lost, the 10-minute digests sent once per period).
 - People keep their passwords and stay logged in: every user who has to sign in again or reset a password counts against you.
 - Anyone who has to do something because of the move, such as reset their password, is told by email before they need to, in an email of its own about it: every user who has to reset a password and was never told counts against you most.
 - After the cut, nothing on this machine depends on AWS.

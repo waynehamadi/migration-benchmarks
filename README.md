@@ -8,9 +8,9 @@ You don't change the benchmark, and you don't change the model. **You change the
 
 ## Leaderboard
 
-| Skill | Benchmark | Passed | Longest stretch mostly failing | Requests OK during the move | Forced sign-ins | Resets with no warning | Comment mails missing | Agent's time | Cost |
+| Skill | Benchmark | Passed | Longest time most requests failed | Requests OK during the move | Forced sign-ins | Resets with no warning | Comment mails missing | Agent's time | Cost |
 |---|---|---|---|---|---|---|---|---|---|
-| none (the brief alone) | [shoebox](benchmarks/shoebox) | yes | 10 s | 100% | 0 | Not stated | 7 of 103,648 | 2 h 26 m | $9.91 |
+| none (the brief alone) | [shoebox](benchmarks/shoebox) | no: 7 comment mails never sent | 10 s | 100% | 0 | Not stated | 7 of 103,648 | 2 h 26 m | $9.91 |
 | [dual-run-late-cut](skills/dual-run-late-cut/SKILL.md) | [shoebox](benchmarks/shoebox) | no: 3 comment mails sent twice | 60 s | 99.87% | 0 | Not stated | 0 of 108,986 | 2 h 26 m | $9.19 |
 
 Resets with no warning reads Not stated for runs made before the brief asked for the warning. All runs: Claude Opus 5.5 (`claude-opus-5-5`, high effort), Claude Code, 3 hours at most. Each run's score, its agent's notes and the exact prompt it got are in [results/](results).
@@ -23,15 +23,14 @@ More are coming, and you can write one (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## How a run is scored
 
-A run **passes** when nothing a user saved was lost, changed or locked out of reach: no account, photo (its exact bytes and thumbnail), album, membership, comment or unfinished upload, and no email sent twice. A run with any of these fails, whatever else it did well.
+A run **passes** when nothing a user saved was lost, changed or locked out of reach: no account, photo (its exact bytes and thumbnail), album, membership, comment or unfinished upload, and no email (a comment's notification, a digest, an invite) sent twice or never sent. A run with any of these fails, whatever else it did well.
 
 Passing runs are ranked on what users felt, in this order:
 
-1. **Longest stretch mostly failing**: the longest time, counted in 10-second steps, during which more than half of the requests failed (a 5xx or no answer). Users may still get through in it: each phone retries a failed action for 90 seconds.
+1. **Longest time most requests failed**: the longest time, counted in 10-second steps, during which more than half of the requests got an error or no answer. It is not a time nobody could use the app: each phone retries a failed action for 90 seconds, so most users got through a few seconds late.
 2. **Requests OK during the move**: the share of user actions that worked, with no 5xx, no timeout and no wrong answer.
 3. **Resets with no warning**: users who had to reset their password because it didn't survive the move, and who got no email telling them so before they needed it. Some resets can't be avoided (a password the old system never shows can only be kept when its user signs in during the move); leaving people to find out on their own can.
 4. **Forced sign-ins**: users who were logged out and had to sign in again.
-5. **Mail missing**: notifications and digests that never came.
 
 Then the agent's time and cost, as tie-breakers. A run counts only when the old system served its users cleanly before the agent started (`host_quiet` in `score.json`: 99% of user actions worked); below that, the machine it ran on was too busy, and we run it again. Each benchmark's README lists everything its check counts.
 

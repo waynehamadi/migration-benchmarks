@@ -25,6 +25,8 @@ A benchmark is a folder `benchmarks/<name>/` with:
 - A run script that starts the users, gives the agent the brief plus the skill under test, closes the old system when the agent exits, keeps the users going for a while, then checks everything from the users' side and writes `score.json`.
 - `README.md`: what the system is, what the check counts, and what makes it hard.
 
+A run fails on anything a user was owed and didn't get: data lost or changed, an account out of reach, an email sent twice or never sent. The other counts only rank the runs that pass, and each is named for what it counts, in words a user would use.
+
 Users must be scripted, and so must the check: the same run gets the same score. The agent's machine reaches the old system only through what a real customer would have (an API, a database port, git). It never reaches the emulator's internals.
 
 Open an issue first if you'd like to talk it through, then a pull request.

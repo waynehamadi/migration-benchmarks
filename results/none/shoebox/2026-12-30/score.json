@@ -1,6 +1,11 @@
 {
- "passed": true,
- "hard_failures": {},
+ "passed": false,
+ "hard_failures": {
+  "comment_mail_missing": {
+   "count": 1,
+   "examples": []
+  }
+ },
  "counts": {
   "accounts_by_login": 556,
   "accounts_by_reset": 504,

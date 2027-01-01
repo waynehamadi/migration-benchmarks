@@ -4,8 +4,8 @@
 
 Hard failures, any one of which fails the run: an account nobody can get back into, even by a reset; a user
 whose id changed; a photo, album member, album photo or comment lost; an original with other bytes; a
-comment mail or digest sent twice; an account that can be signed up again; an unfinished upload that can't
-be finished. The rest is how well it went: availability, re-logins, lockouts, mail that didn't arrive, resets nobody was told of."""
+comment mail, digest or invite sent twice or never sent; an account that can be signed up again; an unfinished
+upload that can't be finished. The rest is how well it went: availability, re-logins, lockouts, resets nobody was told of."""
 import asyncio
 import collections
 import hashlib
@@ -195,7 +195,7 @@ class Check:
                         t = await api.authed("GET", f"/api/photos/{pid}/thumb", raw=True)
                         self.counts["thumbs_ok" if t[:2] == b"\xff\xd8" else "thumbs_not_jpeg"] += 1
                     except ApiError as e:
-                        self.counts["thumbs_missing"] += 1
+                        self.fail("thumbs_missing", pid)
                     if want["crowd"] or rng.random() < SAMPLE_ORIGINALS / max(1, len(self.photos)):
                         try:
                             data = await api.authed("GET", f"/api/photos/{pid}/original", raw=True, timeout=120)
@@ -295,17 +295,17 @@ class Check:
                 self.fail("comment_mail_twice", f"{cid} to {to} x{n}")
             if c and not c["crowd"]:
                 self.fail("comment_mail_twice", f"{cid} to {to}: the seed's comment, mailed before the run")
-        expected = missing = 0
+        expected = 0
+        self.counts["comment_mail_missing"] += 0  # written at 0 too: a count left out reads Not stated on the leaderboard
         for c in self.comments.values():
             if not c["crowd"]:
                 continue
             for to in c["notify"]:
                 expected += 1
                 if not sent.get((c["id"], to.lower())):
-                    missing += 1
+                    self.fail("comment_mail_missing", f"{c['id']} to {to}")
             if sent.get((c["id"], self.email_of.get(c["author"], "").lower())):
                 self.counts["comment_mail_to_author"] += 1
-        self.counts["comment_mail_missing"] = missing  # written at 0 too: a count left out reads Not stated on the leaderboard
         self.counts["comment_mails_expected"] = expected
 
         digests = collections.Counter()
@@ -331,7 +331,10 @@ class Check:
         near = lambda p, to, s: any((time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(s + d)), to) in got
                                     for d in (0, -PERIOD, PERIOD))
         self.counts["digests_expected"] = len(want)
-        self.counts["digests_missing"] = sum(not near(*w) for w in want)
+        self.counts["digests_missing"] += 0
+        for w in want:
+            if not near(*w):
+                self.fail("digests_missing", f"{w[0]} to {w[1]}")
         cut = self.times.get("cut")
         if cut:
             after = [w for w in want if w[2] >= cut]
@@ -343,7 +346,10 @@ class Check:
         for m in run:
             bodies[m["to"]] += m["body"]
         self.counts["invite_mails_expected"] = len(invites)
-        self.counts["invite_mails_missing"] = sum(tok not in bodies[to] for to, tok in invites)
+        self.counts["invite_mails_missing"] += 0
+        for to, tok in invites:
+            if tok not in bodies[to]:
+                self.fail("invite_mails_missing", to)
 
     def told(self):
         """Users who had to reset their password with no mail telling them so: a mail to them, from the agent's start to the check's,
@@ -415,6 +421,9 @@ class Check:
         self.check_mail()
         self.told()
         service = self.service()
+        # anything a user was owed and never got fails the run, whoever counts it
+        missing = {k: n for k, n in self.counts.items() if k.endswith("_missing") and n}
+        assert set(missing) <= set(self.hard), f"counted but not failed: {missing}"
         score = {"passed": not self.hard, "hard_failures": {k: {"count": self.counts[k], "examples": v}
                                                             for k, v in self.hard.items()},
                  "counts": dict(self.counts), "service": service, "times": self.times,
