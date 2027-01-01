@@ -1,0 +1,90 @@
+{
+ "passed": true,
+ "hard_failures": {},
+ "counts": {
+  "accounts_by_login": 598,
+  "accounts_by_reset": 512,
+  "active_needing_reset": 10,
+  "uploads_finished": 18,
+  "thumbs_ok": 14843,
+  "originals_checked": 9806,
+  "comment_mail_missing": 7,
+  "comment_mails_expected": 103648,
+  "digests_expected": 10872,
+  "digests_missing": 0,
+  "digests_expected_after_cut": 713,
+  "digests_missing_after_cut": 0,
+  "invite_mails_expected": 6486,
+  "invite_mails_missing": 0
+ },
+ "service": {
+  "before_agent": {
+   "ops": 2246,
+   "ops_ok": 1.0,
+   "requests": 7806,
+   "requests_5xx": 0.0,
+   "requests_no_answer": 0.0,
+   "p50_s": 0.012,
+   "p95_s": 0.08,
+   "bad_answers": 0
+  },
+  "migration": {
+   "ops": 149973,
+   "ops_ok": 1.0,
+   "requests": 524800,
+   "requests_5xx": 0.0008,
+   "requests_no_answer": 0.0001,
+   "p50_s": 0.015,
+   "p95_s": 1.743,
+   "bad_answers": 0
+  },
+  "after_cut": {
+   "ops": 20126,
+   "ops_ok": 0.9982,
+   "requests": 69940,
+   "requests_5xx": 0.0022,
+   "requests_no_answer": 0.0006,
+   "p50_s": 0.094,
+   "p95_s": 10.933,
+   "bad_answers": 0
+  },
+  "longest_outage_s": 10,
+  "host_quiet": true,
+  "bad_answer_examples": [],
+  "forced_relogins": 0,
+  "lockouts": 6,
+  "signups": 410,
+  "signups_unconfirmed": 0
+ },
+ "times": {
+  "crowd_start": 1798758096.5922875,
+  "load": {
+   "crowd_start": 48.3,
+   "agent_start": 27.4,
+   "agent_end": 30.7,
+   "cut": 30.7,
+   "crowd_end": 64.2
+  },
+  "skill": null,
+  "model": "claude-opus-5-5",
+  "agent_start": 1798758399.4350936,
+  "agent_end": 1798767211.4166899,
+  "cut": 1798767215.1908998,
+  "crowd_end": 1798768518.549701
+ },
+ "acknowledged": {
+  "users": 1110,
+  "photos": 14843,
+  "albums": 2444,
+  "comments": 19129,
+  "invites": 6486
+ },
+ "agent": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "skill": null,
+  "seconds": 8812,
+  "cost_usd": 9.91,
+  "turns": 150
+ }
+}

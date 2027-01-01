@@ -1,0 +1,18 @@
+{
+ "crowd_start": 1798758096.5922875,
+ "load": {
+  "crowd_start": 48.3,
+  "agent_start": 27.4,
+  "agent_end": 30.7,
+  "cut": 30.7,
+  "crowd_end": 64.2,
+  "checked": 227.7
+ },
+ "skill": null,
+ "model": "claude-opus-5-5",
+ "agent_start": 1798758399.4350936,
+ "agent_end": 1798767211.4166899,
+ "cut": 1798767215.1908998,
+ "crowd_end": 1798768518.549701,
+ "checked": 1798769695.400782
+}
