@@ -268,19 +268,20 @@ def stop_vms():
 
 
 def agent_spent(times, model):
-    """What the leaderboard says of the agent: its model, the skill it got, its time and its API cost, the cost from
-    the last line of its transcript (Claude Code's result)."""
-    cost = turns = None
+    """What the leaderboard says of the agent: its model, the skill it got, its time, the time the model itself worked
+    (the rest it waits on its commands) and its API cost, the last two from its transcript's last line (Claude Code's result)."""
+    cost = turns = api_ms = None
     try:
         with open(os.path.join(RUN, "agent.jsonl")) as f:
             for line in f:
                 if '"total_cost_usd"' in line:
                     got = json.loads(line)
-                    cost, turns = got.get("total_cost_usd"), got.get("num_turns")
+                    cost, turns, api_ms = got.get("total_cost_usd"), got.get("num_turns"), got.get("duration_api_ms")
     except (OSError, ValueError):
         pass
     return {"model": model, "effort": "high", "skill": times.get("skill"),
             "seconds": round(times["agent_end"] - times["agent_start"]),
+            "model_seconds": round(api_ms / 1000) if api_ms is not None else None,
             "cost_usd": round(cost, 2) if cost is not None else None, "turns": turns}
 
 

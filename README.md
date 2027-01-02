@@ -10,7 +10,7 @@ You don't change the benchmark, and you don't change the model. **You change the
 
 | Skill | Benchmark | Passed | Longest time most requests failed | Requests OK during the move | Forced sign-ins | Resets with no warning | Comment mails missing | Agent's time | Cost |
 |---|---|---|---|---|---|---|---|---|---|
-| none (the brief alone) | [shoebox](benchmarks/shoebox) | no: 7 comment mails never sent | 10 s | 100% | 0 | Not stated | 7 of 103,648 | 2 h 26 m | $9.91 |
+| none (the brief alone) | [shoebox](benchmarks/shoebox) | yes | 10 s | 100% | 6 | 0 of 515 | 0 of 91,938 | 2 h 1 m | $7.89 |
 | [dual-run-late-cut](skills/dual-run-late-cut/SKILL.md) | [shoebox](benchmarks/shoebox) | no: 3 comment mails sent twice | 60 s | 99.87% | 0 | Not stated | 0 of 108,986 | 2 h 26 m | $9.19 |
 
 Resets with no warning reads Not stated for runs made before the brief asked for the warning. All runs: Claude Opus 5.5 (`claude-opus-5-5`, high effort), Claude Code, 3 hours at most. Each run's score, its agent's notes and the exact prompt it got are in [results/](results).

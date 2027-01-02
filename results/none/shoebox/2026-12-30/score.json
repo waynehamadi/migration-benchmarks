@@ -79,6 +79,7 @@
   "effort": "high",
   "skill": null,
   "seconds": 7658,
+  "model_seconds": 1792,
   "cost_usd": 10.49,
   "turns": 144
  }

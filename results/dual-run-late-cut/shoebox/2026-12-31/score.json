@@ -94,6 +94,7 @@
   "effort": "high",
   "skill": "skills/dual-run-late-cut/SKILL.md",
   "seconds": 8807,
+  "model_seconds": 1253,
   "cost_usd": 9.19,
   "turns": 148
  }
