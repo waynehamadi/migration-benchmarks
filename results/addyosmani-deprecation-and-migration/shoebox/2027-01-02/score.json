@@ -1,0 +1,100 @@
+{
+ "passed": false,
+ "hard_failures": {
+  "comment_mail_missing": {
+   "count": 1,
+   "examples": [
+    "d7881e7f-9626-413d-9019-990bae1e688f to ugo.schmidt73@orange.fr"
+   ]
+  }
+ },
+ "counts": {
+  "accounts_by_login": 551,
+  "accounts_by_reset": 538,
+  "active_needing_reset": 36,
+  "uploads_finished": 18,
+  "thumbs_ok": 13055,
+  "originals_checked": 8037,
+  "comment_mail_missing": 1,
+  "comment_mails_expected": 84722,
+  "digests_expected": 9709,
+  "digests_missing": 0,
+  "digests_expected_after_cut": 696,
+  "digests_missing_after_cut": 0,
+  "invite_mails_expected": 5209,
+  "invite_mails_missing": 0,
+  "resets_not_told": 0,
+  "resets_told": 538
+ },
+ "service": {
+  "before_agent": {
+   "ops": 1621,
+   "ops_ok": 0.9994,
+   "requests": 5701,
+   "requests_5xx": 0.0039,
+   "requests_no_answer": 0.0042,
+   "p50_s": 0.061,
+   "p95_s": 19.587,
+   "bad_answers": 0
+  },
+  "migration": {
+   "ops": 120362,
+   "ops_ok": 0.9955,
+   "requests": 423004,
+   "requests_5xx": 0.0067,
+   "requests_no_answer": 0.0004,
+   "p50_s": 0.061,
+   "p95_s": 9.6,
+   "bad_answers": 0
+  },
+  "after_cut": {
+   "ops": 17586,
+   "ops_ok": 0.9915,
+   "requests": 63426,
+   "requests_5xx": 0.0101,
+   "requests_no_answer": 0.002,
+   "p50_s": 0.047,
+   "p95_s": 16.458,
+   "bad_answers": 0
+  },
+  "longest_outage_s": 20,
+  "host_quiet": true,
+  "bad_answer_examples": [],
+  "forced_relogins": 0,
+  "lockouts": 27,
+  "signups": 410,
+  "signups_unconfirmed": 21
+ },
+ "times": {
+  "crowd_start": 1798874236.555621,
+  "load": {
+   "crowd_start": 28.3,
+   "agent_start": 121.0,
+   "agent_end": 61.8,
+   "cut": 59.8,
+   "crowd_end": 277.3
+  },
+  "skill": "skills/addyosmani-deprecation-and-migration/SKILL.md",
+  "model": "claude-opus-5-5",
+  "agent_start": 1798874548.4789433,
+  "agent_end": 1798883310.823556,
+  "cut": 1798883315.5382292,
+  "crowd_end": 1798884649.706409
+ },
+ "acknowledged": {
+  "users": 1089,
+  "photos": 13055,
+  "albums": 2079,
+  "comments": 15921,
+  "invites": 5209
+ },
+ "agent": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "skill": "skills/addyosmani-deprecation-and-migration/SKILL.md",
+  "seconds": 8762,
+  "model_seconds": 1887,
+  "cost_usd": 12.87,
+  "turns": 185
+ }
+}

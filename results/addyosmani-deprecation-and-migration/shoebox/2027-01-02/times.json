@@ -1,0 +1,18 @@
+{
+ "crowd_start": 1798874236.555621,
+ "load": {
+  "crowd_start": 28.3,
+  "agent_start": 121.0,
+  "agent_end": 61.8,
+  "cut": 59.8,
+  "crowd_end": 277.3,
+  "checked": 68.8
+ },
+ "skill": "skills/addyosmani-deprecation-and-migration/SKILL.md",
+ "model": "claude-opus-5-5",
+ "agent_start": 1798874548.4789433,
+ "agent_end": 1798883310.823556,
+ "cut": 1798883315.5382292,
+ "crowd_end": 1798884649.706409,
+ "checked": 1798885301.162604
+}

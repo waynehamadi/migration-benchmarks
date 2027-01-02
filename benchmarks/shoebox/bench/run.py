@@ -45,7 +45,7 @@ def aws(service):
 
 
 def archive():
-    """Moves the last run's files to run/archive/<its start>/ and empties the mailbox, keeping its mail there."""
+    """Moves the last run's files, its mail with them, to run/archive/<its start>/."""
     times = os.path.join(RUN, "times.json")
     stamp = time.strftime("%Y%m%d-%H%M%S", time.localtime(
         json.load(open(times)).get("crowd_start", os.path.getmtime(times)) if os.path.exists(times) else time.time()))
@@ -56,8 +56,7 @@ def archive():
             shutil.move(os.path.join(RUN, name), dest)
     mail = os.path.join(RUN, "mail.jsonl")
     if os.path.exists(mail):
-        shutil.copy(mail, dest)
-        open(mail, "w").close()  # the sink appends, so it carries on in the emptied file
+        shutil.move(mail, dest)  # a move, never a copy: the sink opens the file for each mail, so it starts a fresh one
     say(f"last run archived in {dest}")
 
 
